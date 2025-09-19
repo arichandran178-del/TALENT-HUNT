@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colorful Login & Sign Up</title>
+  <style>
+    /* Background */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+    }
+
+    /* Container */
+    .container {
+      width: 380px;
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+    }
+    .tabs button {
+      flex: 1;
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tabs button.active {
+      background: rgba(255,255,255,0.2);
+      font-weight: bold;
+    }
+
+    /* Form box */
+    .form-box {
+      padding: 25px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-size: 14px;
+      display: block;
+      margin: 12px 0 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    input:focus {
+      border-color: #ee0979;
+      outline: none;
+      box-shadow: 0 0 5px rgba(238,9,121,0.5);
+    }
+
+    button.submit-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button.submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .msg {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: red;
+    }
+  </style>
+  <form action="index1.html"
+</head>
+<body>
+  <div class="container">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button id="loginTab" class="active">Sign In</button>
+      <button id="signupTab">Sign Up</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginFormBox" class="form-box">
+      <h2>Sign In</h2>
+      <form id="loginForm">
+        <label>Username</label>
+        <input type="text" id="loginUsername" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+
+        <button type="submit" class="submit-btn">Login</button>
+        <div id="loginMsg" class="msg"></div>
+      </form>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signupFormBox" class="form-box" style="display: none;">
+      <h2>Sign Up</h2>
+      <form id="signupForm">
+        <label>Full Name</label>
+        <input type="text" id="signupName" required>
+
+        <label>Email</label>
+        <input type="email" id="signupEmail" required>
+
+        <label>Username</label>
+        <input type="text" id="signupUsername" required>
+
+        <label>Password</label>
+        <input type="password" id="signupPassword" required>
+
+        <button type="submit" class="submit-btn">Register</button>
+        <div id="signupMsg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Tabs switching
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+    const loginFormBox = document.getElementById("loginFormBox");
+    const signupFormBox = document.getElementById("signupFormBox");
+
+    loginTab.addEventListener("click", () => {
+      loginTab.classList.add("active");
+      signupTab.classList.remove("active");
+      loginFormBox.style.display = "block";
+      signupFormBox.style.display = "none";
+    });
+
+    signupTab.addEventListener("click", () => {
+      signupTab.classList.add("active");
+      loginTab.classList.remove("active");
+      signupFormBox.style.display = "block";
+      loginFormBox.style.display = "none";
+    });
+
+    // Login Validation
+    const loginForm = document.getElementById("loginForm");
+    const loginMsg = document.getElementById("loginMsg");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("loginUsername").value;
+      const pass = document.getElementById("loginPassword").value;
+
+      if (user === "admin" && pass === "1234") {
+        loginMsg.style.color = "green";
+        loginMsg.textContent = "✅ Login Successful!";
+        setTimeout(() => window.location.href = "index1.html", 1000);
+      } else {
+        loginMsg.style.color = "pink";
+        
+      }
+    });
+
+    // Signup Validation
+    const signupForm = document.getElementById("signupForm");
+    const signupMsg = document.getElementById("signupMsg");
+
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("signupName").value;
+      const email = document.getElementById("signupEmail").value;
+      const username = document.getElementById("signupUsername").value;
+      const password = document.getElementById("signupPassword").value;
+
+      if (name && email && username && password) {
+        signupMsg.style.color = "green";
+        signupMsg.textContent = "✅ Registration successful!";
+        setTimeout(() => {
+          signupTab.classList.remove("active");
+          loginTab.classList.add("active");
+          signupFormBox.style.display = "none";
+          loginFormBox.style.display = "block";
+        }, 1500);
+      } else {
+        signupMsg.style.color = "red";
+        signupMsg.textContent = "⚠️ Please fill in all fields!";
+      }
+    });
+  </script>
+</body>
+</html>
